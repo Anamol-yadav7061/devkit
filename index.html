@@ -1,0 +1,245 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="DevKit — a fast, private, all-in-one developer toolbox in your browser." />
+  <title>DevKit — Developer Toolbox</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="bg-glow bg-glow-a"></div>
+  <div class="bg-glow bg-glow-b"></div>
+
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none"><path d="M4 7l4 5-4 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 17h8" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+        </div>
+        <div>
+          <div class="brand-name">Dev<span>Kit</span></div>
+          <div class="brand-sub">All-in-one dev toolbox</div>
+        </div>
+      </div>
+
+      <div class="side-group">
+        <p class="side-label">Tools</p>
+        <nav class="tool-nav" id="toolNav">
+          <button class="tool-nav-item active" data-tool="json"><span class="nav-ico">{ }</span><span>JSON Formatter</span></button>
+          <button class="tool-nav-item" data-tool="base64"><span class="nav-ico">64</span><span>Base64</span></button>
+          <button class="tool-nav-item" data-tool="url"><span class="nav-ico">%</span><span>URL Encode</span></button>
+          <button class="tool-nav-item" data-tool="uuid"><span class="nav-ico">#</span><span>UUID / Password</span></button>
+          <button class="tool-nav-item" data-tool="timestamp"><span class="nav-ico">⏱</span><span>Timestamp</span></button>
+          <button class="tool-nav-item" data-tool="lorem"><span class="nav-ico">¶</span><span>Lorem Ipsum</span></button>
+        </nav>
+      </div>
+
+      <div class="side-note">
+        <div class="side-note-title">🔒 Private by design</div>
+        <p>Everything runs locally in your browser. Your data never leaves this page.</p>
+      </div>
+
+      <a class="side-gh" href="https://github.com/Anamol-yadav7061/devkit" target="_blank" rel="noopener">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2C6.477 2 2 6.59 2 12.253c0 4.515 2.865 8.342 6.839 9.693.5.095.682-.221.682-.492 0-.242-.009-.885-.014-1.737-2.782.62-3.369-1.37-3.369-1.37-.454-1.184-1.11-1.5-1.11-1.5-.908-.637.069-.624.069-.624 1.003.072 1.531 1.056 1.531 1.056.892 1.566 2.341 1.114 2.91.852.091-.662.35-1.114.636-1.37-2.22-.259-4.555-1.139-4.555-5.07 0-1.12.39-2.036 1.03-2.754-.103-.26-.447-1.303.098-2.716 0 0 .84-.275 2.75 1.052A9.38 9.38 0 0 1 12 6.96c.85.004 1.705.118 2.504.346 1.909-1.327 2.748-1.052 2.748-1.052.546 1.413.202 2.456.1 2.716.64.718 1.028 1.634 1.028 2.754 0 3.941-2.339 4.808-4.566 5.062.359.318.678.944.678 1.903 0 1.374-.012 2.482-.012 2.82 0 .273.18.591.688.491C19.138 20.592 22 16.767 22 12.253 22 6.59 17.523 2 12 2Z"/></svg>
+        <span>Star on GitHub</span>
+      </a>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div>
+          <p class="eyebrow">DEVELOPER TOOLBOX</p>
+          <h1 id="toolTitle">JSON Formatter</h1>
+          <p class="sub" id="toolSub">Beautify, minify, and validate JSON instantly.</p>
+        </div>
+        <div class="topbar-right">
+          <span class="pill"><span class="pill-dot"></span>Local & private</span>
+        </div>
+      </header>
+
+      <!-- JSON -->
+      <section class="tool-panel active" id="tool-json">
+        <div class="panel-grid">
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Input JSON</h2><p>Paste your JSON here</p></div>
+              <div class="card-actions">
+                <button class="btn btn-ghost btn-sm" data-action="json-sample">Sample</button>
+                <button class="btn btn-ghost btn-sm" data-action="json-clear">Clear</button>
+              </div>
+            </div>
+            <textarea class="editor" id="jsonInput" spellcheck="false" placeholder='{"hello":"world","items":[1,2,3]}'></textarea>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <div><h2>Output</h2><p id="jsonStatus" class="status muted">Ready</p></div>
+              <div class="card-actions">
+                <button class="btn btn-ghost btn-sm" data-action="json-copy">Copy</button>
+              </div>
+            </div>
+            <textarea class="editor" id="jsonOutput" spellcheck="false" placeholder="Formatted JSON will appear here..." readonly></textarea>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-primary" data-action="json-format">Format / Beautify</button>
+          <button class="btn btn-ghost" data-action="json-minify">Minify</button>
+          <button class="btn btn-ghost" data-action="json-validate">Validate</button>
+        </div>
+      </section>
+
+      <!-- Base64 -->
+      <section class="tool-panel" id="tool-base64">
+        <div class="panel-grid">
+          <div class="card">
+            <div class="card-head"><div><h2>Text</h2><p>Plain text input</p></div>
+              <div class="card-actions"><button class="btn btn-ghost btn-sm" data-action="b64-clear">Clear</button></div>
+            </div>
+            <textarea class="editor" id="b64Text" spellcheck="false" placeholder="Type or paste text here..."></textarea>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h2>Base64</h2><p id="b64Status" class="status muted">Ready</p></div>
+              <div class="card-actions"><button class="btn btn-ghost btn-sm" data-action="b64-copy">Copy</button></div>
+            </div>
+            <textarea class="editor" id="b64Out" spellcheck="false" placeholder="Base64 output..."></textarea>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-primary" data-action="b64-encode">Encode →</button>
+          <button class="btn btn-ghost" data-action="b64-decode">← Decode</button>
+        </div>
+      </section>
+
+      <!-- URL -->
+      <section class="tool-panel" id="tool-url">
+        <div class="panel-grid">
+          <div class="card">
+            <div class="card-head"><div><h2>Input</h2><p>Text or URL to encode/decode</p></div>
+              <div class="card-actions"><button class="btn btn-ghost btn-sm" data-action="url-clear">Clear</button></div>
+            </div>
+            <textarea class="editor" id="urlInput" spellcheck="false" placeholder="https://example.com/search?q=hello world"></textarea>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h2>Output</h2><p id="urlStatus" class="status muted">Ready</p></div>
+              <div class="card-actions"><button class="btn btn-ghost btn-sm" data-action="url-copy">Copy</button></div>
+            </div>
+            <textarea class="editor" id="urlOutput" spellcheck="false" placeholder="Result..." readonly></textarea>
+          </div>
+        </div>
+        <div class="toolbar">
+          <button class="btn btn-primary" data-action="url-encode">Encode</button>
+          <button class="btn btn-ghost" data-action="url-decode">Decode</button>
+        </div>
+      </section>
+
+      <!-- UUID / Password -->
+      <section class="tool-panel" id="tool-uuid">
+        <div class="panel-grid">
+          <div class="card">
+            <div class="card-head"><div><h2>UUID Generator</h2><p>Generate random UUIDs (v4)</p></div></div>
+            <div class="card-body">
+              <div class="row">
+                <label class="label">How many</label>
+                <input type="number" id="uuidCount" class="input" min="1" max="50" value="5" />
+              </div>
+              <div class="toolbar" style="padding:0;margin-top:16px;">
+                <button class="btn btn-primary" data-action="uuid-generate">Generate UUIDs</button>
+                <button class="btn btn-ghost" data-action="uuid-copy">Copy</button>
+              </div>
+              <textarea class="editor small" id="uuidOut" spellcheck="false" readonly placeholder="UUIDs will appear here..."></textarea>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h2>Password Generator</h2><p>Create a strong random password</p></div></div>
+            <div class="card-body">
+              <div class="row">
+                <label class="label">Length: <span id="pwdLenLabel" class="accent-text">16</span></label>
+                <input type="range" id="pwdLen" min="8" max="64" value="16" class="range" />
+              </div>
+              <div class="checks">
+                <label class="check"><input type="checkbox" id="pwdUpper" checked> Uppercase (A-Z)</label>
+                <label class="check"><input type="checkbox" id="pwdLower" checked> Lowercase (a-z)</label>
+                <label class="check"><input type="checkbox" id="pwdNums" checked> Numbers (0-9)</label>
+                <label class="check"><input type="checkbox" id="pwdSyms" checked> Symbols (!@#$)</label>
+              </div>
+              <div class="toolbar" style="padding:0;margin-top:16px;">
+                <button class="btn btn-primary" data-action="pwd-generate">Generate Password</button>
+                <button class="btn btn-ghost" data-action="pwd-copy">Copy</button>
+              </div>
+              <div class="password-out" id="pwdOut">Click generate</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Timestamp -->
+      <section class="tool-panel" id="tool-timestamp">
+        <div class="panel-grid">
+          <div class="card">
+            <div class="card-head"><div><h2>Unix Timestamp → Date</h2><p>Convert epoch seconds/milliseconds to human time</p></div></div>
+            <div class="card-body">
+              <label class="label">Unix timestamp</label>
+              <input type="text" id="tsInput" class="input" placeholder="e.g. 1718452800" />
+              <div class="toolbar" style="padding:0;margin-top:14px;">
+                <button class="btn btn-primary" data-action="ts-to-date">Convert to Date</button>
+                <button class="btn btn-ghost" data-action="ts-now">Use Now</button>
+              </div>
+              <div class="result-box" id="tsDateOut">
+                <div class="result-line"><span class="k">Local</span><span class="v" id="tsLocal">-</span></div>
+                <div class="result-line"><span class="k">UTC</span><span class="v" id="tsUtc">-</span></div>
+                <div class="result-line"><span class="k">ISO</span><span class="v" id="tsIso">-</span></div>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="card-head"><div><h2>Date → Unix Timestamp</h2><p>Pick a date/time and get the epoch value</p></div></div>
+            <div class="card-body">
+              <label class="label">Date & time (local)</label>
+              <input type="datetime-local" id="dateInput" class="input" />
+              <div class="toolbar" style="padding:0;margin-top:14px;">
+                <button class="btn btn-primary" data-action="date-to-ts">Convert to Timestamp</button>
+              </div>
+              <div class="result-box">
+                <div class="result-line"><span class="k">Seconds</span><span class="v" id="outSec">-</span></div>
+                <div class="result-line"><span class="k">Milliseconds</span><span class="v" id="outMs">-</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Lorem -->
+      <section class="tool-panel" id="tool-lorem">
+        <div class="panel-grid single">
+          <div class="card">
+            <div class="card-head"><div><h2>Lorem Ipsum Generator</h2><p>Generate placeholder text for your designs</p></div>
+              <div class="card-actions"><button class="btn btn-ghost btn-sm" data-action="lorem-copy">Copy</button></div>
+            </div>
+            <div class="card-body">
+              <div class="lorem-controls">
+                <div class="row">
+                  <label class="label">Paragraphs</label>
+                  <input type="number" id="loremCount" class="input" min="1" max="20" value="3" />
+                </div>
+                <button class="btn btn-primary" data-action="lorem-generate">Generate</button>
+              </div>
+              <textarea class="editor" id="loremOut" spellcheck="false" placeholder="Generated lorem ipsum will appear here..."></textarea>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <p>Made with ❤️ for developers. <span class="muted">No data leaves your browser.</span></p>
+        <p class="muted">DevKit by <a href="https://github.com/Anamol-yadav7061" target="_blank" rel="noopener">Anamol Yadav</a></p>
+      </footer>
+    </main>
+  </div>
+
+  <div class="toast" id="toast"></div>
+  <script src="app.js"></script>
+</body>
+</html>
